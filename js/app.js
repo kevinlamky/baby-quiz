@@ -13,11 +13,60 @@
   const LETTERS = ["A", "B", "C", "D"];
   const W = 1600, H = 900;
 
-  const TIERS = {
-    3: { key: "gold", title: "金牌育嬰達人！", sub: "三題全對，太厲害了！<br>寶寶有你，真幸福 💕" },
-    2: { key: "silver", title: "銀牌育嬰高手！", sub: "答對兩題，非常出色！<br>距離金牌只差一步 ✨" },
-    1: { key: "bronze", title: "銅牌育嬰新星！", sub: "答對一題，做得好！<br>繼續學習，陪寶寶一起成長 🌱" },
-    0: { key: "none", title: "多謝參與，加油！", sub: "每位爸媽都是邊學邊成長的，<br>今天又學到三個育嬰小知識啦 💪" },
+  const TIER_KEYS = { 3: "gold", 2: "silver", 1: "bronze", 0: "none" };
+
+  // Every piece of interface text, in both languages. Question text lives in js/questions.js.
+  const STR = {
+    zh: {
+      docTitle: "愛伴成長 ・ 育嬰知識大挑戰",
+      tag: "育嬰知識大挑戰", start: "開始挑戰",
+      rule0: "每人 3 題", rule1: "🥇 全對", rule2: "🥈 對 2 題", rule3: "🥉 對 1 題",
+      levelTitle: "請選擇挑戰難度", levelNote: "每個難度有 9 條題目，抽 3 題作答",
+      round: (n) => `第 ${n} 題`,
+      gridFirst: "按下按鈕，抽出你的題目！", gridNext: "再抽下一題！", gridLast: "最後一題，加油！",
+      gridSpin: "抽題中……", gridHit: (n) => `抽中第 ${n} 格！`,
+      spin: "🎲 抽題目", tile: (n) => `${n} 號格`,
+      right: "🎉 答對了！", wrong: "😮 答錯了", timeUp: "⏰ 時間到", answerIs: (x) => `正確答案是 ${x}`,
+      next: "下一題 ➜", seeResult: "看成績 🏅", explain: "💡 解答",
+      suspense: "成績揭曉", chip: (n) => `第 ${n} 題`, again: "下一位參加者 ➜",
+      medal: { gold: "金", silver: "銀", bronze: "銅" },
+      tiers: {
+        gold: ["金牌育嬰達人！", "三題全對，太厲害了！<br>寶寶有你，真幸福 💕"],
+        silver: ["銀牌育嬰高手！", "答對兩題，非常出色！<br>距離金牌只差一步 ✨"],
+        bronze: ["銅牌育嬰新星！", "答對一題，做得好！<br>繼續學習，陪寶寶一起成長 🌱"],
+        none: ["多謝參與，加油！", "每位爸媽都是邊學邊成長的，<br>今天又學到三個育嬰小知識啦 💪"],
+      },
+      reset: "↺ 重新開始", resetTip: "重新開始（下一位參加者）", fullTip: "全螢幕",
+      soundTip: "全部聲音 開／關", musicTip: "背景音樂 開／關", langTip: "Switch to English", langBtn: "EN",
+      timerTip: "剩餘時間",
+      modalTitle: "重新開始？", modalText: "目前的作答紀錄會清除，換下一位參加者。",
+      modalCancel: "繼續作答", modalOk: "重新開始",
+    },
+    en: {
+      docTitle: "愛伴成長 · Baby Care Quiz Challenge",
+      tag: "Baby Care Quiz Challenge", start: "Start",
+      rule0: "3 questions each", rule1: "🥇 All correct", rule2: "🥈 2 correct", rule3: "🥉 1 correct",
+      levelTitle: "Choose your difficulty", levelNote: "Each level has 9 questions; 3 are drawn for you to answer",
+      round: (n) => `Question ${n}`,
+      gridFirst: "Press the button to draw your question!", gridNext: "Draw the next question!", gridLast: "Last question — you can do it!",
+      gridSpin: "Drawing…", gridHit: (n) => `You drew tile ${n}!`,
+      spin: "🎲 Draw a question", tile: (n) => `Tile ${n}`,
+      right: "🎉 Correct!", wrong: "😮 Wrong", timeUp: "⏰ Time's up", answerIs: (x) => `The correct answer is ${x}`,
+      next: "Next ➜", seeResult: "See result 🏅", explain: "💡 Answer",
+      suspense: "And the result is", chip: (n) => `Q${n}`, again: "Next player ➜",
+      medal: { gold: "1", silver: "2", bronze: "3" },
+      tiers: {
+        gold: ["Gold Medal Baby-Care Expert!", "All three correct — amazing!<br>Your baby is lucky to have you 💕"],
+        silver: ["Silver Medal Baby-Care Pro!", "Two correct — excellent!<br>Just one step away from gold ✨"],
+        bronze: ["Bronze Medal Rising Star!", "One correct — well done!<br>Keep learning and grow together with your baby 🌱"],
+        none: ["Thanks for playing — keep it up!", "Every parent learns as they go,<br>and today you picked up three more baby-care tips 💪"],
+      },
+      reset: "↺ Restart", resetTip: "Restart (next player)", fullTip: "Full screen",
+      soundTip: "All sound on / off", musicTip: "Background music on / off", langTip: "切換至中文", langBtn: "中文",
+      timerTip: "Time left",
+      modalTitle: "Restart?", modalText: "The current answers will be cleared for the next player.",
+      modalCancel: "Keep playing", modalOk: "Restart",
+    },
   };
 
   const $ = (s) => document.querySelector(s);
@@ -29,7 +78,7 @@
   const gridEl = $("#grid");
   const modal = $("#modal");
 
-  const state = { screen: "start", level: 0, status: [], results: [], current: -1, busy: false, answered: false, gen: 0 };
+  const state = { screen: "start", lang: "zh", level: 0, gridMsg: ["gridFirst"], pick: -1, status: [], results: [], current: -1, busy: false, answered: false, gen: 0 };
 
   /* ---------- helpers ---------- */
 
@@ -39,6 +88,15 @@
     setTimeout(() => { if (gen === state.gen) fn(); }, ms);
   }
   const rand = (n) => Math.floor(Math.random() * n);
+
+  // Text in the current language: t("start"), or t("round", 2) for the ones that take a value.
+  function t(key, ...args) {
+    const v = STR[state.lang][key];
+    return typeof v === "function" ? v(...args) : v;
+  }
+  // A question or level in the current language (falls back to Chinese if no translation).
+  const loc = (item) => (state.lang === "en" && item.en ? item.en : item);
+  const levelLabel = () => `${LEVELS[state.level].icon} ${loc(LEVELS[state.level]).name}`;
 
   // The stage is landscape. On a phone held upright we draw it turned 90° so it
   // still fills the screen — the player simply turns the phone sideways.
@@ -312,18 +370,24 @@
       gridEl.appendChild(t);
     });
     const n = state.results.length + 1;
-    $("#grid-round").textContent = `第 ${n} 題`;
-    $("#grid-level").textContent = `${LEVELS[state.level].icon} ${LEVELS[state.level].name}`;
-    $("#grid-title").textContent = n === 1 ? "按下按鈕，抽出你的題目！" : n === ROUNDS ? "最後一題，加油！" : "再抽下一題！";
+    state.gridMsg = [n === 1 ? "gridFirst" : n === ROUNDS ? "gridLast" : "gridNext"];
+    paintGridText();
     $("#btn-spin").disabled = false;
     renderDots($("#grid-dots"));
   }
+
+  function paintGridText() {
+    $("#grid-round").textContent = t("round", state.results.length + 1);
+    $("#grid-level").textContent = levelLabel();
+    $("#grid-title").textContent = t(...state.gridMsg);
+  }
+  function gridSay(...msg) { state.gridMsg = msg; $("#grid-title").textContent = t(...msg); }
 
   function spin() {
     if (state.busy || state.screen !== "grid") return;
     state.busy = true;
     $("#btn-spin").disabled = true;
-    $("#grid-title").textContent = "抽題中……";
+    gridSay("gridSpin");
 
     const tiles = [...gridEl.children];
     const remaining = state.status.map((s, i) => (s ? -1 : i)).filter((i) => i >= 0);
@@ -351,7 +415,7 @@
       } else {
         later(() => {
           tiles[target].classList.add("chosen");
-          $("#grid-title").textContent = `抽中第 ${target + 1} 格！`;
+          gridSay("gridHit", target + 1);
           Sound.chosen();
           burst(...centreOf(tiles[target]), 40, { power: 12 });
           later(() => openQuestion(target), 1500);
@@ -368,10 +432,9 @@
     state.current = i;
     state.answered = false;
     state.busy = false;
+    state.pick = -1;
+    state.qRound = state.results.length + 1;
 
-    $("#q-round").textContent = `第 ${state.results.length + 1} 題`;
-    $("#q-badge").textContent = `${q.icon} ${i + 1} 號格`;
-    $("#q-text").textContent = q.q;
     renderDots($("#q-dots"));
     $("#feedback").classList.remove("show");
 
@@ -382,12 +445,29 @@
       b.type = "button";
       b.className = "opt";
       b.innerHTML = `<span class="opt-letter">${LETTERS[k]}</span><span></span><span class="opt-flag"></span>`;
-      b.children[1].textContent = text;
       b.addEventListener("click", () => answer(k));
       box.appendChild(b);
     });
+    paintQuestionText();
     show("question");
     startTimer();
+  }
+
+  // Fill in (or re-fill, after a language switch) every piece of text on the question screen.
+  function paintQuestionText() {
+    if (state.current < 0) return;
+    const q = QUESTIONS[state.current], lq = loc(q);
+    $("#q-round").textContent = t("round", state.qRound);
+    $("#q-badge").textContent = `${q.icon} ${t("tile", state.current + 1)}`;
+    $("#q-text").textContent = lq.q;
+    [...$("#options").children].forEach((b, k) => { b.children[1].textContent = lq.options[k]; });
+    if (!state.answered) return;
+    const k = state.pick, ok = k === q.answer;
+    $("#verdict").innerHTML = ok
+      ? t("right")
+      : `${k < 0 ? t("timeUp") : t("wrong")}<small>${t("answerIs", LETTERS[q.answer])}</small>`;
+    $("#explain").textContent = lq.explain;
+    $("#btn-next").textContent = state.results.length < ROUNDS ? t("next") : t("seeResult");
   }
 
   /* ---------- countdown ---------- */
@@ -434,6 +514,7 @@
     if (state.answered || state.screen !== "question") return;
     stopTimer();
     state.answered = true;
+    state.pick = k;
     const q = QUESTIONS[state.current];
     const ok = k === q.answer;
     const opts = [...$("#options").children];
@@ -451,11 +532,7 @@
 
     const verdict = $("#verdict");
     verdict.className = "verdict " + (ok ? "ok" : k < 0 ? "time" : "no");
-    verdict.innerHTML = ok
-      ? "🎉 答對了！"
-      : `${k < 0 ? "⏰ 時間到" : "😮 答錯了"}<small>正確答案是 ${LETTERS[q.answer]}</small>`;
-    $("#explain").textContent = q.explain;
-    $("#btn-next").textContent = state.results.length < ROUNDS ? "下一題 ➜" : "看成績 🏅";
+    paintQuestionText();
     $("#feedback").classList.add("show");
 
     if (ok) {
@@ -478,9 +555,9 @@
 
   function medalSVG(tier) {
     const c = {
-      gold: ["#fff6c4", "#ffd43b", "#f59f00", "#a86400", "金"],
-      silver: ["#ffffff", "#dfe5ec", "#a9b4c0", "#5f6b78", "銀"],
-      bronze: ["#ffe3c7", "#eaa66c", "#c0713a", "#74401d", "銅"],
+      gold: ["#fff6c4", "#ffd43b", "#f59f00", "#a86400"],
+      silver: ["#ffffff", "#dfe5ec", "#a9b4c0", "#5f6b78"],
+      bronze: ["#ffe3c7", "#eaa66c", "#c0713a", "#74401d"],
     }[tier];
     return `<svg viewBox="0 0 290 366">
       <defs>
@@ -495,22 +572,28 @@
       <circle cx="145" cy="240" r="92" fill="none" stroke="${c[0]}" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" opacity=".9"/>
       <ellipse cx="108" cy="188" rx="34" ry="16" fill="#fff" opacity=".55" transform="rotate(-32 108 188)"/>
       <text x="145" y="280" text-anchor="middle" font-size="112" font-weight="900" font-family="inherit"
-            fill="${c[3]}" stroke="${c[0]}" stroke-width="3" paint-order="stroke">${c[4]}</text>
+            fill="${c[3]}" stroke="${c[0]}" stroke-width="3" paint-order="stroke">${t("medal")[tier]}</text>
     </svg>`;
+  }
+
+  function paintResultText() {
+    if (state.results.length < ROUNDS) return;
+    const key = TIER_KEYS[state.results.filter((r) => r.correct).length];
+    const [title, sub] = t("tiers")[key];
+    $("#medal").innerHTML = key === "none" ? '<div class="heart">💖</div>' : medalSVG(key);
+    $("#award-title").textContent = title;
+    $("#award-sub").innerHTML = sub;
+    $("#chips").innerHTML = `<span class="chip lvl">${levelLabel()}</span>` + state.results
+      .map((r, i) => `<span class="chip ${r.correct ? "ok" : "no"}">${t("chip", i + 1)} ${r.correct ? "✓" : "✗"}</span>`)
+      .join("");
   }
 
   function showResult() {
     const score = state.results.filter((r) => r.correct).length;
-    const tier = TIERS[score];
     const panel = $("#result-panel");
 
-    panel.className = `panel panel-result tier-${tier.key}`;
-    $("#medal").innerHTML = tier.key === "none" ? '<div class="heart">💖</div>' : medalSVG(tier.key);
-    $("#award-title").textContent = tier.title;
-    $("#award-sub").innerHTML = tier.sub;
-    $("#chips").innerHTML = `<span class="chip lvl">${LEVELS[state.level].icon} ${LEVELS[state.level].name}</span>` + state.results
-      .map((r, i) => `<span class="chip ${r.correct ? "ok" : "no"}">第 ${i + 1} 題 ${r.correct ? "✓" : "✗"}</span>`)
-      .join("");
+    panel.className = `panel panel-result tier-${TIER_KEYS[score]}`;
+    paintResultText();
     show("result");
 
     for (let i = 0; i < 22; i++) Sound.drum(i + 6);
@@ -545,12 +628,13 @@
 
   function renderLevels() {
     const box = $("#levels");
+    box.innerHTML = "";
     LEVELS.forEach((lv, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = `level-card level-${lv.key}`;
-      b.innerHTML = `<span class="level-icon">${lv.icon}</span><span class="level-name">${lv.name}</span>` +
-        `<span class="level-hint">${lv.hint}</span><span class="level-key">${i + 1}</span>`;
+      b.innerHTML = `<span class="level-icon">${lv.icon}</span><span class="level-name">${loc(lv).name}</span>` +
+        `<span class="level-hint">${loc(lv).hint}</span><span class="level-key">${i + 1}</span>`;
       b.addEventListener("click", () => chooseLevel(i));
       box.appendChild(b);
     });
@@ -590,6 +674,25 @@
   }
   function closeModal() { modal.classList.remove("open"); }
 
+  /* ---------- language ---------- */
+
+  function applyLang() {
+    document.documentElement.lang = state.lang === "en" ? "en" : "zh-Hant-HK";
+    document.title = t("docTitle");
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+    renderLevels();
+    if (gridEl.children.length) paintGridText();
+    paintQuestionText();
+    paintResultText();
+  }
+
+  function toggleLang() {
+    Sound.click();
+    state.lang = state.lang === "zh" ? "en" : "zh";
+    applyLang();
+  }
+
   /* ---------- wiring ---------- */
 
   $("#btn-start").addEventListener("click", startGame);
@@ -614,6 +717,7 @@
     Music.refresh();
     e.currentTarget.classList.toggle("off", !Music.on);
   });
+  $("#btn-lang").addEventListener("click", toggleLang);
   $("#btn-full").addEventListener("click", () => {
     const d = document;
     if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
@@ -623,7 +727,7 @@
     }
   });
 
-  // Keyboard: Enter/Space = main button, 1–3 = level, 1–4 or A–D = answer, Esc = close dialog, F = fullscreen.
+  // Keyboard: Enter/Space = main button, 1–3 = level, 1–4 or A–D = answer, Esc = close dialog, F = fullscreen, L = language.
   document.addEventListener("keydown", (e) => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key.toLowerCase();
@@ -642,6 +746,7 @@
       return;
     }
     if (key === "f") return $("#btn-full").click();
+    if (key === "l") return toggleLang();
     if (state.screen === "level") return chooseLevel("123".indexOf(key));
     if (state.screen === "question") {
       const k = "1234".indexOf(key) >= 0 ? "1234".indexOf(key) : "abcd".indexOf(key);
@@ -663,6 +768,6 @@
 
   fit();
   makeFloaters();
-  renderLevels();
+  applyLang();
   resetState();
 })();

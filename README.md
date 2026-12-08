@@ -32,7 +32,7 @@ Nothing to install.
 | Next participant | 下一位參加者 | `Enter` / `Space` |
 
 Top-right buttons: ↺ 重新開始 (reset mid-game, asks to confirm), ⛶ full screen, 🔊 all sound
-on/off, 🎵 background music on/off.
+on/off, 🎵 background music on/off, EN / 中文 language switch (or press `L`).
 
 Background music is a bouncy nursery-style loop (bell melody, oom-pah bass)
 generated in the browser (no audio file). The notes are written out in `MELODY` and `CHORDS`. It loops
@@ -48,6 +48,12 @@ All 27 questions live in `js/questions.js`, grouped into three levels (初階, �
 each. Edit the text, save, and refresh the page.
 `answer` is the position of the correct option: `0` = A, `1` = B, `2` = C, `3` = D.
 Keep exactly 9 questions per level (one per grid tile) and 4 options each.
+
+Each question also has an `en` block with the English `q`, `options` and `explain`. When you
+change the Chinese, change the English to match, and keep the options in the same order.
+Interface text in both languages (buttons, medal messages) is in the `STR` table at the top of
+`js/app.js`. The game always opens in Chinese; the language can be switched at any point,
+including in the middle of a question. The title in the backdrop artwork stays in Chinese.
 
 The first 初階 question and the 中階 toilet-training question were supplied by the organiser;
 the rest were drafted from WHO / Hong Kong Department of Health guidance and chosen by the

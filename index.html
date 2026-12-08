@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>愛伴成長 ・ 育嬰知識大挑戰</title>
   <link rel="preload" as="image" href="assets/backdrop-v9.webp">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
   <div id="bg" aria-hidden="true"></div>
@@ -18,15 +18,15 @@
     <!-- 1. 開始畫面 -->
     <section id="screen-start" class="screen active">
       <div class="start-box">
-        <div class="start-tag">育嬰知識大挑戰</div>
+        <div class="start-tag" data-i18n="tag">育嬰知識大挑戰</div>
         <button id="btn-start" class="btn btn-primary btn-xl" type="button">
-          <span class="btn-shine"></span>開始挑戰
+          <span class="btn-shine"></span><span data-i18n="start">開始挑戰</span>
         </button>
         <div class="start-rules">
-          <span>每人 3 題</span>
-          <span>🥇 全對</span>
-          <span>🥈 對 2 題</span>
-          <span>🥉 對 1 題</span>
+          <span data-i18n="rule0">每人 3 題</span>
+          <span data-i18n="rule1">🥇 全對</span>
+          <span data-i18n="rule2">🥈 對 2 題</span>
+          <span data-i18n="rule3">🥉 對 1 題</span>
         </div>
       </div>
     </section>
@@ -34,9 +34,9 @@
     <!-- 1b. 選擇難度 -->
     <section id="screen-level" class="screen">
       <div class="panel panel-level">
-        <h2 class="level-title">請選擇挑戰難度</h2>
+        <h2 class="level-title" data-i18n="levelTitle">請選擇挑戰難度</h2>
         <div class="levels" id="levels"></div>
-        <p class="level-note">每個難度有 9 條題目，抽 3 題作答</p>
+        <p class="level-note" data-i18n="levelNote">每個難度有 9 條題目，抽 3 題作答</p>
       </div>
     </section>
 
@@ -51,7 +51,7 @@
         <h2 class="grid-title" id="grid-title">按下按鈕，抽出你的題目！</h2>
         <div class="grid" id="grid"></div>
         <button id="btn-spin" class="btn btn-primary btn-lg" type="button">
-          <span class="btn-shine"></span>🎲 抽題目
+          <span class="btn-shine"></span><span data-i18n="spin">🎲 抽題目</span>
         </button>
       </div>
     </section>
@@ -62,7 +62,7 @@
         <header class="panel-head">
           <div class="pill" id="q-round">第 1 題</div>
           <div class="q-badge" id="q-badge"></div>
-          <div class="timer" id="timer" title="剩餘時間">
+          <div class="timer" id="timer" title="剩餘時間" data-i18n-title="timerTip">
             <svg viewBox="0 0 100 108">
               <g class="clock-feet"><path d="M31 96 L24 105"/><path d="M69 96 L76 105"/></g>
               <g class="clock-bell bell-l"><circle cx="25" cy="19" r="13"/></g>
@@ -85,7 +85,7 @@
             <div class="verdict" id="verdict"></div>
             <button id="btn-next" class="btn btn-primary btn-md" type="button">下一題 ➜</button>
           </div>
-          <p class="explain"><span class="explain-label">💡 解答</span><span id="explain"></span></p>
+          <p class="explain"><span class="explain-label" data-i18n="explain">💡 解答</span><span id="explain"></span></p>
         </div>
       </div>
     </section>
@@ -93,7 +93,7 @@
     <!-- 4. 頒獎 -->
     <section id="screen-result" class="screen">
       <div class="panel panel-result" id="result-panel">
-        <div class="suspense" id="suspense">成績揭曉<span>.</span><span>.</span><span>.</span></div>
+        <div class="suspense" id="suspense"><bdi data-i18n="suspense">成績揭曉</bdi><span>.</span><span>.</span><span>.</span></div>
         <div class="award" id="award">
           <div class="medal-wrap">
             <div class="rays"></div>
@@ -104,7 +104,7 @@
           <p class="award-sub" id="award-sub"></p>
           <div class="chips" id="chips"></div>
           <button id="btn-again" class="btn btn-primary btn-lg" type="button">
-            <span class="btn-shine"></span>下一位參加者 ➜
+            <span class="btn-shine"></span><span data-i18n="again">下一位參加者 ➜</span>
           </button>
         </div>
       </div>
@@ -112,21 +112,22 @@
 
     <!-- 工具列 -->
     <nav class="toolbar">
-      <button id="btn-reset" class="tool tool-wide" type="button" title="重新開始（下一位參加者）">↺ 重新開始</button>
-      <button id="btn-full" class="tool" type="button" title="全螢幕">⛶</button>
-      <button id="btn-sound" class="tool" type="button" title="全部聲音 開／關">🔊</button>
-      <button id="btn-music" class="tool" type="button" title="背景音樂 開／關">🎵</button>
+      <button id="btn-reset" class="tool tool-wide" type="button" title="重新開始（下一位參加者）" data-i18n="reset" data-i18n-title="resetTip">↺ 重新開始</button>
+      <button id="btn-full" class="tool" type="button" title="全螢幕" data-i18n-title="fullTip">⛶</button>
+      <button id="btn-sound" class="tool" type="button" title="全部聲音 開／關" data-i18n-title="soundTip">🔊</button>
+      <button id="btn-music" class="tool" type="button" title="背景音樂 開／關" data-i18n-title="musicTip">🎵</button>
+      <button id="btn-lang" class="tool tool-wide" type="button" title="Switch to English" data-i18n="langBtn" data-i18n-title="langTip">EN</button>
     </nav>
 
     <!-- 重設確認 -->
     <div class="modal" id="modal">
       <div class="modal-card">
         <div class="modal-emoji">🧸</div>
-        <h3>重新開始？</h3>
-        <p>目前的作答紀錄會清除，換下一位參加者。</p>
+        <h3 data-i18n="modalTitle">重新開始？</h3>
+        <p data-i18n="modalText">目前的作答紀錄會清除，換下一位參加者。</p>
         <div class="modal-actions">
-          <button id="btn-cancel" class="btn btn-ghost btn-md" type="button">繼續作答</button>
-          <button id="btn-confirm" class="btn btn-primary btn-md" type="button">重新開始</button>
+          <button id="btn-cancel" class="btn btn-ghost btn-md" type="button" data-i18n="modalCancel">繼續作答</button>
+          <button id="btn-confirm" class="btn btn-primary btn-md" type="button" data-i18n="modalOk">重新開始</button>
         </div>
       </div>
     </div>
@@ -134,7 +135,7 @@
     <canvas id="fx" width="1600" height="900" aria-hidden="true"></canvas>
   </main>
 
-  <script src="js/questions.js?v=22"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="js/questions.js?v=23"></script>
+  <script src="js/app.js?v=23"></script>
 </body>
 </html>
