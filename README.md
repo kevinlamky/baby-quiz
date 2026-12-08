@@ -55,6 +55,10 @@ Interface text in both languages (buttons, medal messages) is in the `STR` table
 `js/app.js`. The game always opens in Chinese; the language can be switched at any point,
 including in the middle of a question. The title in the backdrop artwork stays in Chinese.
 
+English text is set in Nunito, a rounded font shipped with the game in `assets/fonts/` (SIL Open
+Font License, licence file alongside), so accents and punctuation look right on any computer.
+Chinese text uses the computer's own rounded Chinese font (圓體 on a Mac, 微軟正黑體 on Windows).
+
 The first 初階 question and the 中階 toilet-training question were supplied by the organiser;
 the rest were drafted from WHO / Hong Kong Department of Health guidance and chosen by the
 organiser from a list of 30 candidates.
@@ -79,4 +83,5 @@ the game; the questions the game uses are in `js/questions.js`.
 - `review.html`, `js/candidates.js` — candidate question review page
 - `docs/whatsapp-review.txt` — the 30 candidate questions as a ready-to-paste WhatsApp message
 - `js/app.js` — game logic, roulette, synthesised sound effects, confetti
+- `assets/fonts/Nunito-Variable.ttf` — font for the English text
 - `assets/backdrop-v9.webp` — event backdrop artwork

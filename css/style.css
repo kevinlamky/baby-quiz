@@ -502,6 +502,19 @@ button:focus { outline: none; }
 
 #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
 
+/* ---------- English: its own rounded font ----------
+   The Chinese fonts above have no accented letters or proper Latin punctuation, so English
+   text uses Nunito, shipped with the game (assets/fonts, SIL Open Font License). Chinese mode
+   is untouched. Chinese characters inside English text still fall through to the fonts above. */
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/Nunito-Variable.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+html[lang="en"] { --font: "Nunito", "Yuanti TC", "PingFang HK", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif; }
+
 /* ---------- English layout tweaks (Latin text runs longer than Chinese) ---------- */
 html[lang="en"] .start-tag { letter-spacing: .06em; text-indent: 0; }
 html[lang="en"] .level-title { letter-spacing: .02em; }
@@ -509,6 +522,6 @@ html[lang="en"] .level-name { font-size: 44px; letter-spacing: .02em; text-inden
 html[lang="en"] .level-hint { font-size: 22px; }
 html[lang="en"] .grid-title { font-size: 30px; letter-spacing: 0; }
 html[lang="en"] .q-text { font-size: 38px; line-height: 1.25; word-break: normal; }
-html[lang="en"] .opt { font-size: 27px; line-height: 1.2; }
-html[lang="en"] .explain { font-size: 21px; line-height: 1.4; }
-html[lang="en"] .award-title { font-size: 54px; letter-spacing: .01em; }
+html[lang="en"] .opt { font-size: 28px; line-height: 1.18; }
+html[lang="en"] .explain { font-size: 22px; line-height: 1.4; }
+html[lang="en"] .award-title { font-size: 44px; letter-spacing: .01em; text-align: center; white-space: nowrap; }
