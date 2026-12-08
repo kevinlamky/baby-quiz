@@ -31,7 +31,7 @@ window.QUIZ_LEVELS = [
         en: {
           q: "How many times a day should a newborn be fed milk?",
           options: ["3 times", "4 times", "5 times", "No limit"],
-          explain: "There is no limit on how often or when a newborn is fed: feed whenever the baby wants milk, but leave at least 2 hours between feeds. Breastfeeds are usually 2–3 hours apart; formula feeds are 3–4 hours apart.",
+          explain: "There is no limit on how often or when a newborn is fed: feed whenever the baby wants milk, but leave at least 2 hours between feeds. Breastfeeds are usually 2 to 3 hours apart; formula feeds are 3 to 4 hours apart.",
         },
       },
       {
@@ -54,7 +54,7 @@ window.QUIZ_LEVELS = [
         explain: "蜂蜜可能含有肉毒桿菌孢子，一歲以下寶寶的腸道尚未發育成熟，進食後有機會引致嬰兒肉毒中毒，所以滿一歲前不應進食蜂蜜。",
         en: {
           q: "Which of these foods must a baby under one year old NOT eat?",
-          options: ["Apple purée", "Honey", "Rice cereal", "Pumpkin purée"],
+          options: ["Apple puree", "Honey", "Rice cereal", "Pumpkin puree"],
           explain: "Honey may contain botulism spores. The gut of a baby under one is not yet mature, so eating honey can cause infant botulism. Babies should not have honey before their first birthday.",
         },
       },
@@ -66,8 +66,8 @@ window.QUIZ_LEVELS = [
         explain: "用力搖晃會令寶寶腦部受創，引致「搖晃嬰兒綜合症」，後果可以非常嚴重。如果感到煩躁，可先把寶寶放在安全的床上，冷靜一下或請家人幫忙。",
         en: {
           q: "When a baby will not stop crying, which of these must you NEVER do?",
-          options: ["Pick the baby up and soothe gently", "Check whether the nappy is wet", "Hum softly to the baby", "Shake the baby hard"],
-          explain: "Shaking a baby hard injures the brain and causes “shaken baby syndrome”, which can have very serious consequences. If you feel frustrated, put the baby down in a safe cot first, then calm down for a moment or ask a family member for help.",
+          options: ["Pick the baby up and soothe them gently", "Check whether the nappy is wet", "Hum softly to the baby", "Shake the baby hard"],
+          explain: "Shaking a baby hard injures the brain and causes 'shaken baby syndrome', which can have very serious consequences. If you feel frustrated, put the baby down in a safe cot first, then calm down for a moment or ask a family member for help.",
         },
       },
       {
@@ -127,7 +127,7 @@ window.QUIZ_LEVELS = [
         en: {
           q: "Which of these helps a baby's language development the most?",
           options: ["Letting the baby watch more TV to learn to talk", "Looking at the baby often, talking to them and responding to their sounds", "Waiting until the baby can talk before chatting with them", "Playing foreign-language children's songs all day"],
-          explain: "Babies learn language by interacting with people. Parents who look at their baby while talking, sing, describe everyday things, and respond to the baby's babbling and expressions do more good than any electronic device.",
+          explain: "Babies learn language by interacting with people. When parents look at their baby while talking, sing, describe everyday things, and respond to the baby's babbling and expressions, it works better than any electronic device.",
         },
       },
     ],
@@ -145,7 +145,7 @@ window.QUIZ_LEVELS = [
         answer: 2,
         explain: "世界衞生組織建議寶寶出生後首 6 個月以全母乳餵哺；約 6 個月大開始逐步加入固體食物，同時可繼續餵哺母乳至 2 歲或以上。",
         en: {
-          q: "For how many months after birth does the World Health Organization recommend “exclusive breastfeeding”?",
+          q: "For how many months after birth does the World Health Organization recommend 'exclusive breastfeeding'?",
           options: ["The first 2 months", "The first 4 months", "The first 6 months", "The first 12 months"],
           explain: "The World Health Organization recommends exclusive breastfeeding for the first 6 months after birth. From about 6 months, solid foods are introduced gradually, while breastfeeding can continue up to 2 years of age or beyond.",
         },
@@ -242,7 +242,7 @@ window.QUIZ_LEVELS = [
         explain: "當幼兒能表達大小便需要、尿布保持乾爽時間變長等，便是開始如廁訓練的好時機。",
         en: {
           q: "When is a suitable time to start getting a baby out of nappies?",
-          options: ["Before age 1", "Between age 1 and 1½", "When the child shows signs of toilet readiness (usually around 18–36 months)", "It must be done before age 2"],
+          options: ["Before age 1", "Between age 1 and 1.5", "When the child shows signs of toilet readiness (usually around 18 to 36 months)", "It must be done before age 2"],
           explain: "When a child can express the need to pee or poo, stays dry in the nappy for longer, and so on, it is a good time to start toilet training.",
         },
       },
@@ -262,8 +262,8 @@ window.QUIZ_LEVELS = [
         explain: "出生第一天，寶寶的胃只有一粒波子般大（約 5–7 毫升），所以媽媽初期少量的初乳已經足夠。到第三天約如乒乓球，十天左右才約如一隻雞蛋。",
         en: {
           q: "About how big is a newborn's stomach on the first day of life?",
-          options: ["A marble (about 5–7 ml)", "A ping-pong ball", "An egg", "An orange"],
-          explain: "On the first day, a baby's stomach is only the size of a marble (about 5–7 ml), so the small amount of colostrum a mother produces at first is enough. By the third day it is about the size of a ping-pong ball, and only at around ten days is it about the size of an egg.",
+          options: ["A marble (about 5 to 7 ml)", "A ping-pong ball", "An egg", "An orange"],
+          explain: "On the first day, a baby's stomach is only the size of a marble (about 5 to 7 ml), so the small amount of colostrum a mother produces at first is enough. By the third day it is about the size of a ping-pong ball, and only at around ten days is it about the size of an egg.",
         },
       },
       {
@@ -299,7 +299,7 @@ window.QUIZ_LEVELS = [
         en: {
           q: "When a baby starts solid foods at about 6 months, foods rich in which nutrient should come first?",
           options: ["Calcium", "Iron", "Vitamin C", "Dietary fibre"],
-          explain: "The iron a baby is born with gradually runs out by about 6 months, so when starting solids, give priority to iron-rich foods such as iron-fortified rice cereal, egg yolk, puréed meat, puréed fish and dark green vegetables.",
+          explain: "The iron a baby is born with gradually runs out by about 6 months, so when starting solids, give priority to iron-rich foods such as iron-fortified rice cereal, egg yolk, pureed meat, pureed fish and dark green vegetables.",
         },
       },
       {
@@ -309,9 +309,9 @@ window.QUIZ_LEVELS = [
         answer: 2,
         explain: "寶寶約 6 至 9 個月大開始懂得分辨熟人和陌生人，出現「怕生」和分離焦慮，這是正常的情感發展。爸媽可以抱着寶寶、給他時間慢慢適應，不必勉強。",
         en: {
-          q: "From about how many months do babies become afraid and cry when they see strangers (“stranger anxiety”)?",
+          q: "From about how many months do babies become afraid and cry when they see strangers ('stranger anxiety')?",
           options: ["About 1 month", "About 3 months", "About 8 months", "About 2 years"],
-          explain: "At about 6 to 9 months babies begin to tell familiar people from strangers, and show “stranger anxiety” and separation anxiety. This is normal emotional development. Parents can hold the baby and give them time to adjust slowly, without forcing them.",
+          explain: "At about 6 to 9 months babies begin to tell familiar people from strangers, and show 'stranger anxiety' and separation anxiety. This is normal emotional development. Parents can hold the baby and give them time to adjust slowly, without forcing them.",
         },
       },
       {
@@ -321,7 +321,7 @@ window.QUIZ_LEVELS = [
         answer: 1,
         explain: "生理性黃疸通常在出生後第 2 至 3 天出現，第 4 至 5 天最明顯，約 1 至 2 星期內逐漸消退。如出生 24 小時內已出現黃疸，或黃疸持續不退，必須盡快求醫。",
         en: {
-          q: "On which day after birth does the common “physiological jaundice” of newborns usually first appear?",
+          q: "On which day after birth does the common 'physiological jaundice' of newborns usually first appear?",
           options: ["Within hours of birth", "Day 2 to 3", "In the second week", "After one month"],
           explain: "Physiological jaundice usually appears on day 2 to 3 after birth, is most obvious on day 4 to 5, and fades gradually within about 1 to 2 weeks. If jaundice appears within 24 hours of birth, or does not go away, see a doctor promptly.",
         },
